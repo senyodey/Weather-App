@@ -1,0 +1,69 @@
+<div class="min-h-screen bg-slate-900 text-white p-6">
+  
+  <header class="flex justify-between items-center mb-8 max-w-md mx-auto">
+    <h1 class="text-2xl font-bold text-blue-400">WeatherApp</h1>
+    <button 
+      (click)="authService.logout()"
+      class="text-sm bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded border border-slate-700 transition"
+    >
+      Logout
+    </button>
+  </header>
+
+  <div class="max-w-md mx-auto mb-8">
+    <input 
+      [formControl]="searchControl"
+      type="text" 
+      placeholder="Enter city name (e.g. London)..." 
+      class="w-full bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-lg placeholder-slate-500"
+    >
+  </div>
+
+  <div class="max-w-md mx-auto">
+
+    <div *ngIf="loading()" class="text-center text-blue-400 animate-pulse mt-10">
+      Searching weather satellites...
+    </div>
+
+    <div *ngIf="error()" class="bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-xl text-center">
+      {{ error() }}
+    </div>
+
+    <div *ngIf="weather() as w" class="bg-slate-800 rounded-3xl p-8 shadow-2xl border border-slate-700 text-center relative overflow-hidden">
+      
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-32 bg-blue-500/20 blur-3xl rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <h2 class="text-3xl font-bold mb-1">{{ w.name }}</h2>
+        <p class="text-slate-400 capitalize text-lg mb-6">{{ w.weather[0].description }}</p>
+
+        <div class="flex justify-center items-center mb-6">
+          <img 
+            [src]="'https://openweathermap.org/img/wn/' + w.weather[0].icon + '@4x.png'" 
+            alt="icon"
+            class="w-32 h-32 drop-shadow-lg"
+          >
+          <div class="text-6xl font-bold ml-4">
+            {{ w.main.temp | number:'1.0-0' }}°
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mt-6">
+          <div class="bg-slate-700/50 p-4 rounded-xl">
+            <p class="text-slate-400 text-xs uppercase tracking-wide">Humidity</p>
+            <p class="text-xl font-bold">{{ w.main.humidity }}%</p>
+          </div>
+          <div class="bg-slate-700/50 p-4 rounded-xl">
+            <p class="text-slate-400 text-xs uppercase tracking-wide">Wind Speed</p>
+            <p class="text-xl font-bold">{{ w.wind.speed }} m/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!weather() && !loading() && !error()" class="text-center text-slate-500 mt-12">
+      <p>Type a city name above to see the forecast.</p>
+    </div>
+
+  </div>
+</div>
